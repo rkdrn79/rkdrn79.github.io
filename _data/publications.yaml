@@ -28,6 +28,7 @@ papers:
   - title: "From Matching to Reasoning: Query-Aware Long Video Summarization"
     authors: "<b>Mingu Kang</b>, Sumin Kim, Hyunjin Lee, Sungmin Yang, Yoori Oh<sup>&dagger;</sup>, Joonseok Lee<sup>&dagger;</sup>"
     venue: "Conference on Neural Information Processing Systems (NeurIPS), 2026."
+    webpage: "https://rkdrn79.github.io/QLVSumm-page/"
     selected: y
     type: conference
     year: 2026
