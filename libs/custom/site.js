@@ -34,3 +34,23 @@ if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()));
   document.querySelectorAll('.pub-media video').forEach(v => io.observe(v));
 }
+
+// Light / dark toggle (remembers the choice).
+(() => {
+  const btn = document.querySelector('.theme-btn');
+  if (!btn) return;
+  const root = document.documentElement, label = btn.querySelector('.theme-label');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const sync = () => {
+    const dark = root.dataset.theme === 'dark';
+    label.textContent = dark ? 'Light' : 'Dark';
+    btn.setAttribute('aria-pressed', dark);
+    if (meta) meta.content = dark ? '#000000' : '#ffffff';
+  };
+  btn.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', root.dataset.theme);
+    sync();
+  });
+  sync();
+})();
