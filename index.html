@@ -2,224 +2,103 @@
 layout: default
 title: Home
 ---
+{% assign papers = site.data.publications.papers %}
+{% assign confs = papers | where: "type", "conference" %}
+{% assign preprints = papers | where: "type", "preprint" %}
 
-<section class="docs-section news-section" id="news">
-  <div class="site-shell two-column">
-    <header class="section-heading reveal">
-      <h2>News</h2>
-    </header>
-    <div class="section-content reveal">
-      <ul class="news-list">
-        {% for item in site.data.news.news %}
-          <li>
-            <time class="news-date">{{ item.date }}</time>
-            <span>{{ item.text }}</span>
-          </li>
-        {% endfor %}
-      </ul>
-    </div>
+<section class="section" id="news">
+  <div class="wrap">
+    <h2>News</h2>
+    <ul class="rows">
+      {% for item in site.data.news.news %}
+        <li class="row"><div class="row-main"><p class="row-text">{{ item.text }}</p></div><time class="row-date">{{ item.date }}</time></li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 
-<section class="docs-section publications-section" id="publications">
-  <div class="site-shell">
-    <header class="section-top reveal">
-      <h2>Publications</h2>
-      <div class="publication-controls">
-        <div class="filter-tabs" id="view-toggle" role="group" aria-label="Publication set">
-          <button class="pill active" type="button" data-ref="#papers-selected" aria-pressed="true">Selected</button>
-          <button class="pill" type="button" data-ref="#papers-all" aria-pressed="false">All <span>{{ site.data.publications.papers | size }}</span></button>
-        </div>
-        {% assign publication_years = site.data.publications.papers | map: "year" | uniq | sort | reverse %}
-        <div class="filter-tabs year-filter" id="year-filter" role="group" aria-label="Publication year">
-          <button class="pill active" type="button" data-year="all" aria-pressed="true">All years</button>
-          {% for year in publication_years %}
-            <button class="pill" type="button" data-year="{{ year }}" aria-pressed="false">{{ year }}</button>
-          {% endfor %}
-        </div>
-      </div>
-    </header>
-
-    <div class="tab-content reveal">
-      <div class="tab-pane publication-list active" id="papers-selected">
-        {% assign selected_papers = site.data.publications.papers | where: "selected", "y" %}
-        {% assign paper_index = 0 %}
-        {% for paper in selected_papers %}
-          {% if paper.type == "preprint" %}
-            {% assign paper_index = paper_index | plus: 1 %}
-            {% include paper_card.html paper=paper number=paper_index %}
-          {% endif %}
-        {% endfor %}
-        {% for paper in selected_papers %}
-          {% unless paper.type == "preprint" %}
-            {% assign paper_index = paper_index | plus: 1 %}
-            {% include paper_card.html paper=paper number=paper_index %}
-          {% endunless %}
-        {% endfor %}
-      </div>
-
-      <div class="tab-pane publication-list" id="papers-all">
-        {% assign paper_index = 0 %}
-        {% for paper in site.data.publications.papers %}
-          {% if paper.type == "preprint" %}
-            {% assign paper_index = paper_index | plus: 1 %}
-            {% include paper_card.html paper=paper number=paper_index %}
-          {% endif %}
-        {% endfor %}
-        {% for paper in site.data.publications.papers %}
-          {% unless paper.type == "preprint" %}
-            {% assign paper_index = paper_index | plus: 1 %}
-            {% include paper_card.html paper=paper number=paper_index %}
-          {% endunless %}
-        {% endfor %}
-      </div>
-    </div>
-    <p class="footnote">* Equal contribution. &dagger; Corresponding author.</p>
-  </div>
-</section>
-
-{% if site.data.profile.show_research_topics %}
-  <section class="docs-section" id="research-topic">
-    <div class="site-shell">
-      <header class="section-top"><h2>Research topics</h2></header>
-      <div id="neural-map-container"><div id="neural-tooltip"></div></div>
-    </div>
-  </section>
-{% endif %}
-
-<section class="docs-section" id="patents">
-  <div class="site-shell">
-    <header class="section-top reveal"><h2>Patents</h2></header>
-    <div class="collection-list reveal">
-      {% for patent in site.data.patents.patents %}
-        <article class="collection-item collection-item-wide">
-          <div class="collection-body">
-            <h3>{{ patent.title }}</h3>
-            <p>{{ patent.status }}</p>
-            <p class="collection-desc">Inventors: {{ patent.inventors }}</p>
-          </div>
-        </article>
+<section class="section" id="publications">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <p class="note note-top"><span class="key"></span> First / co-first author &nbsp;·&nbsp; * Equal contribution &nbsp;·&nbsp; † Corresponding author</p>
+    {% assign all_papers = confs | concat: preprints %}
+    {% assign by_year = all_papers | group_by: "year" | sort: "name" | reverse %}
+    <div class="pubs">
+      {% for g in by_year %}
+        <h3 class="pubs-year">{{ g.name }}</h3>
+        {% for paper in g.items %}{% include paper_card.html paper=paper %}{% endfor %}
       {% endfor %}
     </div>
   </div>
 </section>
 
-<section class="docs-section" id="projects">
-  <div class="site-shell">
-    <header class="section-top reveal"><h2>Projects</h2></header>
-    <div class="collection-list reveal">
-      {% for project in site.data.projects.projects %}
-        <article class="collection-item">
-          <div class="collection-date">{{ project.time }}</div>
-          <div class="collection-body">
-            <h3>{{ project.title }}</h3>
-            <p>{{ project.program }}</p>
-            <p class="collection-desc">{{ project.description }}</p>
-          </div>
-          <span class="collection-badge">Research</span>
-        </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="docs-section" id="experience">
-  <div class="site-shell">
-    <header class="section-top reveal"><h2>Research Experiences</h2></header>
-    <div class="timeline reveal">
+<section class="section" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ul class="rows">
       {% for exp in site.data.experience.experiences %}
-        <article class="timeline-item">
-          <div class="timeline-date">{{ exp.time }}</div>
-          <div class="timeline-marker" aria-hidden="true"><span></span></div>
-          <div class="timeline-logo{% if exp.logo contains 'sungkyunkwan' %} timeline-logo-compact{% endif %}">
-            {% if exp.logo %}
-              <img src="{{ '/assets/logos/' | append: exp.logo | prepend: site.baseurl }}" alt="{{ exp.place }} logo">
-            {% else %}
-              <img src="{{ '/assets/logos/default.png' | prepend: site.baseurl }}" alt="">
-            {% endif %}
+        <li class="row exp">
+          <img class="exp-logo" src="{{ '/assets/logos/' | append: exp.logo | prepend: site.baseurl }}" alt="" loading="lazy">
+          <div class="row-main">
+            <h3>{{ exp.title }} <span class="muted">· {{ exp.place }}</span></h3>
+            <p>{% if exp.lab_url %}<a href="{{ exp.lab_url }}" target="_blank" rel="noopener">{{ exp.lab }}</a>{% else %}{{ exp.lab }}{% endif %}{% if exp.supervisor %} · {{ exp.supervisor }}{% endif %}</p>
           </div>
-          <div class="timeline-body">
-            <p class="item-kicker">{{ exp.place }}{% if exp.location %} <span>{{ exp.location }}</span>{% endif %}</p>
-            <h3>{{ exp.title }}</h3>
-            {% if exp.summary %}<p>{{ exp.summary }}</p>{% endif %}
-            <p class="item-meta">
-              {% if exp.lab_url %}<a href="{{ exp.lab_url }}" target="_blank" rel="noopener noreferrer">{{ exp.lab }}</a>{% else %}{{ exp.lab }}{% endif %}
-              {% if exp.supervisor %}<span aria-hidden="true"> &middot; </span>{{ exp.supervisor }}{% endif %}
-            </p>
-          </div>
-        </article>
+          <span class="row-date">{{ exp.time }}</span>
+        </li>
       {% endfor %}
-    </div>
+    </ul>
   </div>
 </section>
 
-<section class="docs-section collection-section" id="awards">
-  <div class="site-shell">
-    <header class="section-top reveal">
-      <h2>Honors &amp; Awards</h2>
-      <div class="filter-tabs" data-toggle-group="awards" role="group" aria-label="Awards view">
-        <button class="pill active" type="button" data-target="#awards-selected" aria-pressed="true">Selected</button>
-        <button class="pill" type="button" data-target="#awards-all" aria-pressed="false">All <span>{{ site.data.awards.awards | size }}</span></button>
+<section class="section" id="honors">
+  <div class="wrap">
+    <h2>Honors</h2>
+    <div class="spec">
+      {% assign n_awards = site.data.awards.awards | size %}
+      {% assign n_sel = site.data.awards.awards | where: "selected", "y" | size %}
+      <h3 class="spec-label">Awards</h3>
+      <div class="spec-body">
+        <ul class="rows collapsible" id="awards-list">
+          {% for award in site.data.awards.awards %}{% include award_card.html award=award %}{% endfor %}
+        </ul>
+        {% if n_awards > n_sel %}<button class="more" type="button" data-target="#awards-list">Show all {{ n_awards }}</button>{% endif %}
       </div>
-    </header>
 
-    <div class="content-pane active collection-list reveal" id="awards-selected" data-toggle-content="awards">
-      {% assign selected_awards = site.data.awards.awards | where: "selected", "y" %}
-      {% for award in selected_awards %}
-        {% include award_card.html award=award %}
-      {% endfor %}
-    </div>
+      <h3 class="spec-label">Scholarships</h3>
+      <div class="spec-body">
+        <ul class="rows">
+          {% for s in site.data.scholarships.scholarships %}
+            <li class="row"><div class="row-main"><h3>{{ s.title }}</h3><p>{{ s.organization }}</p></div><time class="row-date">{{ s.date }}</time></li>
+          {% endfor %}
+        </ul>
+      </div>
 
-    <div class="content-pane collection-list" id="awards-all" data-toggle-content="awards">
-      {% for award in site.data.awards.awards %}
-        {% include award_card.html award=award %}
-      {% endfor %}
-    </div>
-  </div>
-</section>
+      <h3 class="spec-label">Research Grants</h3>
+      <div class="spec-body">
+        <ul class="rows">
+          {% for p in site.data.projects.projects %}
+            <li class="row"><div class="row-main"><h3>{{ p.title }}</h3><p>{{ p.program }}</p></div><span class="row-date">{{ p.time }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
 
-<section class="docs-section" id="scholarships">
-  <div class="site-shell">
-    <header class="section-top reveal"><h2>Fellowships &amp; Scholarships</h2></header>
-    <div class="collection-list reveal">
-      {% for scholarship in site.data.scholarships.scholarships %}
-        <article class="collection-item">
-          <div class="collection-date">{{ scholarship.date }}</div>
-          <div class="collection-body">
-            <h3>{{ scholarship.title }}</h3>
-            <p>{{ scholarship.organization }}</p>
-            <p class="collection-desc">{{ scholarship.description }}</p>
-          </div>
-          <span class="collection-badge">Scholarship</span>
-        </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
+      <h3 class="spec-label">Patents</h3>
+      <div class="spec-body">
+        <ul class="rows">
+          {% for p in site.data.patents.patents %}
+            <li class="row"><div class="row-main"><h3>{{ p.title }}</h3><p>{{ p.status }}</p></div><span class="row-date">{{ p.date }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
 
-<section class="docs-section" id="academic-services">
-  <div class="site-shell">
-    <header class="section-top reveal"><h2>Academic Services</h2></header>
-    <div class="collection-list reveal">
-      {% for service in site.data.academic_services.services %}
-        <article class="collection-item">
-          <div class="collection-date">{{ service.date }}</div>
-          <div class="collection-body">
-            <h3>{{ service.role }}</h3>
-            <p>{{ service.organization }}</p>
-          </div>
-          <span class="collection-badge">Service</span>
-        </article>
-      {% endfor %}
+      <h3 class="spec-label">Academic Service</h3>
+      <div class="spec-body">
+        <ul class="rows">
+          {% for s in site.data.academic_services.services %}
+            <li class="row"><div class="row-main"><h3>{{ s.role }}</h3><p>{{ s.organization }}</p></div><span class="row-date">{{ s.date }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
     </div>
   </div>
 </section>
-
-<div id="bibtex-toast" class="bibtex-toast" role="status" aria-live="polite">
-  <div class="toast-header"><span class="toast-title">BibTeX</span></div>
-  <pre id="bibtex-content" class="toast-content"></pre>
-  <div class="toast-actions">
-    <button id="copy-bibtex" class="toast-btn" type="button"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy</button>
-    <button id="close-bibtex" class="toast-btn secondary" type="button" aria-label="Close BibTeX"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-  </div>
-</div>

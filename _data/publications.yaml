@@ -8,6 +8,7 @@ papers:
     keywords: ["streaming video", "video question answering", "video understanding"]
 
   - title: "Anisotropic Representations Improve Planning in JEPA World Models"
+    thumb: "/assets/thumbs/aniso.jpg"
     authors: "<b>Mingu Kang</b>, Yoori Oh<sup>&dagger;</sup>, Sookyung Kim<sup>&dagger;</sup>, Joonseok Lee<sup>&dagger;</sup>"
     venue: "Preprint, 2026."
     paper_pdf: "https://arxiv.org/pdf/2609.37441"
@@ -18,11 +19,16 @@ papers:
     keywords: ["world models", "robot planning", "representation learning"]
 
   - title: "DRUM: Dense Reliability Utilization Module for Robust Autonomous Driving Perception"
-    authors: "Junhyung Kim, <b>Mingu Kang</b>, YunSeok Choi"
-    venue: "Preprint, 2026."
+    thumb: "/assets/thumbs/drum.jpg"
+    short: "DRUM"
+    venue_short: "AAAI 2027"
+    authors: "Junhyung Kim, <b>Mingu Kang</b>, YunSeok Choi<sup>&dagger;</sup>"
+    venue: "AAAI Conference on Artificial Intelligence (AAAI), 2027."
+    code: "https://github.com/Bellissimo-AI/DRUM"
+    webpage: "https://bellissimo-ai.github.io/DRUM-page/"
     selected: n
-    type: preprint
-    year: 2026
+    type: conference
+    year: 2027
     keywords: ["autonomous driving", "multimodal fusion", "robotics"]
 
   - title: "Do Not Stop at Frame Scoring: Enabling End-to-end Training for Video Summarization"
@@ -34,6 +40,9 @@ papers:
     keywords: ["video summarization", "end-to-end learning", "video understanding"]
 
   - title: "From Matching to Reasoning: Query-Aware Long Video Summarization"
+    thumb: "/assets/thumbs/qlvsumm.jpg"
+    short: "QLVSumm"
+    venue_short: "NeurIPS 2026"
     authors: "<b>Mingu Kang</b>, Sumin Kim, Hyunjin Lee, Sungmin Yang, Yoori Oh<sup>&dagger;</sup>, Joonseok Lee<sup>&dagger;</sup>"
     venue: "Conference on Neural Information Processing Systems (NeurIPS), 2026."
     paper_pdf: "https://neurips.cc/virtual/2026/poster/155180"
@@ -44,6 +53,9 @@ papers:
     keywords: ["video summarization", "video mllm", "video understanding"]
 
   - title: "TripleSumm: Adaptive Triple-Modality Fusion for Video Summarization"
+    thumb: "/assets/thumbs/triplesumm.jpg"
+    short: "TripleSumm"
+    venue_short: "ICLR 2026"
     authors: "Sumin Kim<sup>*</sup>, Hyemin Jung<sup>*</sup>, <b>Mingu Kang<sup>*</sup></b>, Yejin Kim, Yoori Oh<sup>&dagger;</sup>, Joonseok Lee<sup>&dagger;</sup>"
     venue: "International Conference on Learning Representations (ICLR), 2026."
     paper_pdf: "https://arxiv.org/pdf/2603.01169"
@@ -54,11 +66,14 @@ papers:
     keywords: ["video summarization", "multimodal fusion", "video understanding"]
 
   - title: "DisCoRD: Continuous Motion via Rectified Flow Decoding"
+    thumb: "/assets/thumbs/discord.jpg"
+    short: "DisCoRD"
+    venue_short: "ICCV 2025 · Highlight"
     authors: "Jungbin Cho<sup>*</sup>, Junwan Kim<sup>*</sup>, Jisoo Kim, Minseo Kim, <b>Mingu Kang</b>, Seuneun Hong<sup>&dagger;</sup>, Tae-Hyun Oh<sup>&dagger;</sup>, Youngjae Yu<sup>&dagger;</sup>"
     venue: "International Conference on Computer Vision (ICCV), 2025. Highlight."
     paper_pdf: "https://arxiv.org/abs/2411.19527"
     webpage: "https://whwjdqls.github.io/discord-motion/"
-    selected: y
+    selected: n
     type: conference
     year: 2025
     keywords: ["motion generation", "video", "robotics"]

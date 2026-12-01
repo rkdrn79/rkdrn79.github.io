@@ -1,39 +1,25 @@
 {% assign paper = include.paper %}
-<article class="paper-card publication-item" data-type="{{ paper.type }}" data-year="{{ paper.year }}" data-keywords="{{ paper.keywords | join: ',' }}">
-  <span class="publication-number">{% if include.number < 10 %}0{% endif %}{{ include.number }}</span>
-  <div class="paper-content publication-content">
-    <h3 class="paper-title">{{ paper.title }}</h3>
-    <p class="paper-authors authors">{{ paper.authors }}</p>
-    {% if paper.type == "preprint" %}
-      <p class="paper-venue venue"><span>Preprint</span>{{ paper.year }}</p>
-    {% else %}
-      <p class="paper-venue venue">{{ paper.venue }}</p>
-    {% endif %}
-    {% if paper.note %}<p class="paper-note">{{ paper.note }}</p>{% endif %}
-    {% if paper.paper_pdf or paper.code or paper.data or paper.model or paper.webpage or paper.video or paper.bibtex %}
-      <div class="paper-actions">
-        {% if paper.paper_pdf %}
-          <a class="action-btn" href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer" title="Paper" aria-label="Open paper"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></a>
-        {% endif %}
-        {% if paper.code %}
-          <a class="action-btn" href="{{ paper.code }}" target="_blank" rel="noopener noreferrer" title="Code" aria-label="Open code repository"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-        {% endif %}
-        {% if paper.data %}
-          <a class="action-btn" href="{{ paper.data }}" target="_blank" rel="noopener noreferrer" title="Data" aria-label="Open dataset"><i class="fa-solid fa-database" aria-hidden="true"></i></a>
-        {% endif %}
-        {% if paper.model %}
-          <a class="action-btn" href="{{ paper.model }}" target="_blank" rel="noopener noreferrer" title="Model" aria-label="Open model"><i class="fa-solid fa-cube" aria-hidden="true"></i></a>
-        {% endif %}
-        {% if paper.webpage %}
-          <a class="action-btn" href="{{ paper.webpage }}" target="_blank" rel="noopener noreferrer" title="Website" aria-label="Open project website"><i class="fa-solid fa-globe" aria-hidden="true"></i></a>
-        {% endif %}
-        {% if paper.video %}
-          <a class="action-btn" href="{{ paper.video }}" target="_blank" rel="noopener noreferrer" title="Video" aria-label="Open video"><i class="fa-solid fa-play" aria-hidden="true"></i></a>
-        {% endif %}
-        {% if paper.bibtex %}
-          <button class="action-btn bibtex-trigger" type="button" data-bibtex="{{ paper.bibtex | escape }}" title="Copy BibTeX" aria-label="Copy BibTeX"><i class="fa-solid fa-quote-right" aria-hidden="true"></i></button>
-        {% endif %}
-      </div>
+{% assign head = paper.authors | slice: 0, 13 %}
+<article class="pub{% if head == "<b>Mingu Kang" or paper.authors contains "Mingu Kang<sup>*</sup>" %} lead{% endif %}">
+  {% capture href %}{% if paper.webpage %}{{ paper.webpage }}{% elsif paper.paper_pdf %}{{ paper.paper_pdf | prepend: site.baseurl }}{% endif %}{% endcapture %}
+  <a class="pub-media{% unless paper.thumb %} empty{% endunless %}"{% if href != "" %} href="{{ href }}" target="_blank" rel="noopener"{% endif %} tabindex="-1" aria-hidden="true">
+    {% if paper.thumb_video %}<video src="{{ paper.thumb_video | prepend: site.baseurl }}" poster="{{ paper.thumb | prepend: site.baseurl }}" muted loop playsinline autoplay preload="metadata"></video>
+    {% elsif paper.thumb %}<img src="{{ paper.thumb | prepend: site.baseurl }}" alt="" loading="lazy">
+    {% else %}<span>{% if paper.short %}{{ paper.short }}{% else %}Preprint{% endif %}</span>{% endif %}
+  </a>
+  <div class="pub-body">
+        <h4>{{ paper.title }}</h4>
+    <p class="pub-authors">{{ paper.authors }}</p>
+    <p class="pub-venue">{% if paper.type == "preprint" %}Preprint, {{ paper.year }}{% elsif paper.venue_short %}<strong>{{ paper.venue_short }}</strong>{% else %}{{ paper.year }}{% endif %}</p>
+    {% if paper.webpage or paper.paper_pdf or paper.code or paper.data or paper.model or paper.video %}
+      <p class="pub-links">
+        {% if paper.webpage %}<a href="{{ paper.webpage }}" target="_blank" rel="noopener">Project page</a>{% endif %}
+        {% if paper.paper_pdf %}<a href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank" rel="noopener">Paper</a>{% endif %}
+        {% if paper.code %}<a href="{{ paper.code }}" target="_blank" rel="noopener">Code</a>{% endif %}
+        {% if paper.data %}<a href="{{ paper.data }}" target="_blank" rel="noopener">Data</a>{% endif %}
+        {% if paper.model %}<a href="{{ paper.model }}" target="_blank" rel="noopener">Model</a>{% endif %}
+        {% if paper.video %}<a href="{{ paper.video }}" target="_blank" rel="noopener">Video</a>{% endif %}
+      </p>
     {% endif %}
   </div>
 </article>

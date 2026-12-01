@@ -1,7 +1,7 @@
 experiences:
   - place: "Seoul National University"
     location: "Seoul, South Korea"
-    time: "Present"
+    time: "Mar 2026 – Present"
     title: "M.S./Ph.D. Student"
     supervisor: "Advisor: Joonseok Lee"
     lab: "Visual Information Processing Lab"
@@ -9,9 +9,20 @@ experiences:
     logo: "snu.png"
     width: 55
 
+  - place: "Seoul National University"
+    location: "Seoul, South Korea"
+    time: "May 2025 – Mar 2026"
+    title: "Research Intern"
+    supervisor: "Advisor: Joonseok Lee"
+    lab: "Visual Information Processing Lab"
+    lab_url: "https://viplab.snu.ac.kr/viplab/index.html"
+    logo: "snu.png"
+    width: 55
+    category: work
+
   - place: "KAIST Graduate School of AI"
     location: "Seoul, South Korea"
-    time: "Previously"
+    time: "Aug 2024 – Oct 2024"
     title: "Research Intern"
     supervisor: "Advisor: Beomjoon Kim"
     lab: "Humanoid Generalization Lab"
@@ -22,7 +33,7 @@ experiences:
 
   - place: "Sungkyunkwan University"
     location: "Suwon, South Korea"
-    time: "Previously"
+    time: "Dec 2023 – Jul 2024"
     title: "Research Intern"
     supervisor: "Advisor: Yusung Kim"
     lab: "Computer System Intelligence Lab"
