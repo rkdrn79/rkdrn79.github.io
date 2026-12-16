@@ -33,7 +33,7 @@ papers:
     keywords: ["autonomous driving", "multimodal fusion", "robotics"]
 
   - title: "Do Not Stop at Frame Scoring: Enabling End-to-end Training for Video Summarization"
-    authors: "Sumin Kim<sup>*</sup>, <b>Mingu Kang<sup>*</sup></b>, Minjun Kim, Sungmin Yang, U Kang, Jaegul Choo<sup>&dagger;</sup>, Yoori Oh<sup>&dagger;</sup>, Joonseok Lee<sup>&dagger;</sup>"
+    authors: "<b>Mingu Kang<sup>*</sup></b>, Sumin Kim<sup>*</sup>, Minjun Kim, Sungmin Yang, U Kang, Jaegul Choo<sup>&dagger;</sup>, Yoori Oh<sup>&dagger;</sup>, Joonseok Lee<sup>&dagger;</sup>"
     venue: "Preprint, 2026."
     selected: y
     type: preprint
@@ -60,6 +60,7 @@ papers:
     authors: "Sumin Kim<sup>*</sup>, Hyemin Jung<sup>*</sup>, <b>Mingu Kang<sup>*</sup></b>, Yejin Kim, Yoori Oh<sup>&dagger;</sup>, Joonseok Lee<sup>&dagger;</sup>"
     venue: "International Conference on Learning Representations (ICLR), 2026."
     paper_pdf: "https://arxiv.org/pdf/2603.01169"
+    code: "https://github.com/smkim37/TripleSumm"
     webpage: "https://smkim37.github.io/TripleSumm-page/"
     selected: y
     type: conference
@@ -73,6 +74,7 @@ papers:
     authors: "Jungbin Cho<sup>*</sup>, Junwan Kim<sup>*</sup>, Jisoo Kim, Minseo Kim, <b>Mingu Kang</b>, Seuneun Hong<sup>&dagger;</sup>, Tae-Hyun Oh<sup>&dagger;</sup>, Youngjae Yu<sup>&dagger;</sup>"
     venue: "International Conference on Computer Vision (ICCV), 2025. Highlight."
     paper_pdf: "https://arxiv.org/abs/2411.19527"
+    code: "https://github.com/whwjdqls/DisCoRD"
     webpage: "https://whwjdqls.github.io/discord-motion/"
     selected: n
     type: conference
