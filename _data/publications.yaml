@@ -18,6 +18,16 @@ papers:
     year: 2026
     keywords: ["world models", "robot planning", "representation learning"]
 
+  - title: "Do Not Stop at Frame Scoring: Enabling End-to-end Training for Video Summarization"
+    authors: "<b>Mingu Kang<sup>*</sup></b>, Sumin Kim<sup>*</sup>, Minjun Kim, Sungmin Yang, U Kang, Jaegul Choo<sup>&dagger;</sup>, Yoori Oh<sup>&dagger;</sup>, Joonseok Lee<sup>&dagger;</sup>"
+    short: "Do Not Stop"
+    venue_short: "ICLR 2027"
+    venue: "International Conference on Learning Representations (ICLR), 2027."
+    selected: y
+    type: conference
+    year: 2027
+    keywords: ["video summarization", "end-to-end learning", "video understanding"]
+
   - title: "DRUM: Dense Reliability Utilization Module for Robust Autonomous Driving Perception"
     thumb: "/assets/thumbs/drum.jpg"
     short: "DRUM"
@@ -31,16 +41,6 @@ papers:
     type: conference
     year: 2027
     keywords: ["autonomous driving", "multimodal fusion", "robotics"]
-
-  - title: "Do Not Stop at Frame Scoring: Enabling End-to-end Training for Video Summarization"
-    authors: "<b>Mingu Kang<sup>*</sup></b>, Sumin Kim<sup>*</sup>, Minjun Kim, Sungmin Yang, U Kang, Jaegul Choo<sup>&dagger;</sup>, Yoori Oh<sup>&dagger;</sup>, Joonseok Lee<sup>&dagger;</sup>"
-    short: "Do Not Stop"
-    venue_short: "ICLR 2027"
-    venue: "International Conference on Learning Representations (ICLR), 2027."
-    selected: y
-    type: conference
-    year: 2027
-    keywords: ["video summarization", "end-to-end learning", "video understanding"]
 
   - title: "From Matching to Reasoning: Query-Aware Long Video Summarization"
     thumb: "/assets/thumbs/qlvsumm.jpg"
