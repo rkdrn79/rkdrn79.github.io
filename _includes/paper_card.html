@@ -10,7 +10,7 @@
   <div class="pub-body">
         <h4>{{ paper.title }}</h4>
     <p class="pub-authors">{{ paper.authors }}</p>
-    <p class="pub-venue">{% if paper.type == "preprint" %}Preprint, {{ paper.year }}{% elsif paper.venue_short %}<strong>{{ paper.venue_short }}</strong>{% else %}{{ paper.year }}{% endif %}</p>
+    <p class="pub-venue">{% if paper.type == "preprint" %}Preprint{% elsif paper.venue_short %}<strong>{{ paper.venue_short }}</strong>{% else %}{{ paper.year }}{% endif %}</p>
     {% if paper.webpage or paper.paper_pdf or paper.code or paper.data or paper.model or paper.video %}
       <p class="pub-links">
         {% if paper.webpage %}<a href="{{ paper.webpage }}" target="_blank" rel="noopener">Project page</a>{% endif %}
