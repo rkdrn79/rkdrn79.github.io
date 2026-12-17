@@ -21,9 +21,12 @@ title: Home
   <div class="wrap">
     <h2>Publications</h2>
     <p class="note note-top"><span class="key"></span> First / co-first author &nbsp;·&nbsp; * Equal contribution &nbsp;·&nbsp; † Corresponding author</p>
-    {% assign all_papers = confs | concat: preprints %}
-    {% assign by_year = all_papers | group_by: "year" | sort: "name" | reverse %}
+    {% assign by_year = confs | group_by: "year" | sort: "name" | reverse %}
     <div class="pubs">
+      {% if preprints.size > 0 %}
+        <h3 class="pubs-year">Preprints</h3>
+        {% for paper in preprints %}{% include paper_card.html paper=paper %}{% endfor %}
+      {% endif %}
       {% for g in by_year %}
         <h3 class="pubs-year">{{ g.name }}</h3>
         {% for paper in g.items %}{% include paper_card.html paper=paper %}{% endfor %}
